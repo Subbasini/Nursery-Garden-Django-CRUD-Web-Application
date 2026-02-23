@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nursery Garden</title>
+    <link rel="stylesheet" href="{% static 'myapp/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">🌿 Nursery Garden</div>
+    <div class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'show_plants' %}">Plants</a>
+        <a href="{% url 'insert_plant' %}" class="nav-btn">Add Plant</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-text">
+        <h1>Bring Nature Closer to Your Home</h1>
+        <p>Premium quality indoor & outdoor plants delivered with care.</p>
+        <div class="hero-buttons">
+            <a href="{% url 'show_plants' %}" class="btn-primary">Explore Plants</a>
+            <a href="{% url 'insert_plant' %}" class="btn-secondary">Add New Plant</a>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <h2>Why Choose Us?</h2>
+
+    <div class="feature-grid">
+    <div class="feature-box">
+        <div class="feature-icon">🌱</div>
+        <h3>Fresh & Healthy</h3>
+        <p>Carefully nurtured plants for a greener tomorrow.</p>
+    </div>
+
+    <div class="feature-box">
+        <div class="feature-icon">💚</div>
+        <h3>Affordable Prices</h3>
+        <p>Best quality plants at budget-friendly rates.</p>
+    </div>
+
+    <div class="feature-box">
+        <div class="feature-icon">🌸</div>
+        <h3>Wide Variety</h3>
+        <p>Indoor, outdoor, medicinal & decorative plants.</p>
+    </div>
+</div>
+</section>
+
+</body>
+</html>

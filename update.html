@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Plant Form</title>
+    <link rel="stylesheet" href="{% static 'myapp/style.css' %}">
+</head>
+<body class="form-bg">
+<nav class="navbar">
+    <div class="logo">🌿 Nursery Garden</div>
+    <div class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'show_plants' %}">Plants</a>
+    </div>
+</nav>
+<div class="form-card">
+    <h2>{{ form.instance.pk|yesno:"Update Plant,Add New Plant" }}</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="primary-btn">
+            {{ form.instance.pk|yesno:"Update,Save" }}
+        </button>
+    </form>
+</div>
+
+</body>
+</html>

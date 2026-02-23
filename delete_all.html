@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear All Plants</title>
+    <link rel="stylesheet" href="{% static 'myapp/style.css' %}">
+</head>
+<body class="delete-bg">
+
+<div class="delete-card">
+    <h2>⚠ Clear All Plants</h2>
+    <p>
+        This action will permanently remove 
+        <strong>all plant records</strong>.
+    </p>
+    <p style="color: #470302; font-weight: 500;">
+        This cannot be undone.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="delete-btn">
+            Yes, Delete All
+        </button>
+        <a href="{% url 'home' %}" class="cancel-btn">
+            Cancel
+        </a>
+    </form>
+</div>
+
+</body>
+</html>

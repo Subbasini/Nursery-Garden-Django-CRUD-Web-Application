@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Plant</title>
+    <link rel="stylesheet" href="{% static 'myapp/style.css' %}">
+</head>
+<body class="delete-bg">
+
+<div class="delete-card">
+    <h2>⚠ Confirm Delete</h2>
+    <p>Are you sure you want to delete 
+       <strong>{{ plant.plant_name }}</strong>?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="delete-btn">Yes, Delete</button>
+        <a href="{% url 'show_plants' %}" class="cancel-btn">Cancel</a>
+    </form>
+</div>
+
+</body>
+</html>

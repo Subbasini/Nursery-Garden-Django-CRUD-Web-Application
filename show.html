@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Plant Collection</title>
+    <link rel="stylesheet" href="{% static 'myapp/style.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">🌿 Nursery Garden</div>
+    <div class="nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'insert_plant' %}" class="nav-btn">Add Plant</a>
+        <a href="{% url 'delete_all' %}" class="delete-btn" style="margin-top:15px; display:inline-block;">
+    Clear All
+</a>
+    </div>
+</nav>
+
+<div class="page-container">
+    <h2>Our Plant Collection</h2>
+
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Price (₹)</th>
+                    <th>Benefit</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for plant in plants %}
+                <tr>
+                    <td>{{ plant.plant_name }}</td>
+                    <td>{{ plant.plant_type }}</td>
+                    <td>{{ plant.plant_price }}</td>
+                    <td>{{ plant.plant_benefit }}</td>
+                    <td>
+                        <a href="{% url 'update_plant' plant.id %}" class="edit-btn">Edit</a>
+                        <a href="{% url 'delete_plant' plant.id %}" class="delete-btn">Delete</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">No plants found 🌱</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="total-box">
+            Total Value: ₹ {{ total }}
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
